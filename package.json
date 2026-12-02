@@ -1,0 +1,26 @@
+{
+  "name": "pw-week5",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Week 5: Zod schema validation, first Pull Request, checkpoint",
+  "scripts": {
+    "mock": "node mock/server.js",
+    "test": "playwright test",
+    "check:setup": "playwright test --grep @setup",
+    "test:public": "playwright test --grep @public",
+    "test:lab3a": "playwright test tests/lab03a-zod-basics.spec.ts",
+    "test:lab3b": "playwright test tests/lab03b-tasks-schema.spec.ts",
+    "test:checkpoint": "playwright test tests/checkpoint.spec.ts",
+    "test:homework": "playwright test tests/week4-tasks.spec.ts",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report"
+  },
+  "dependencies": {
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
