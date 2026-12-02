@@ -19,5 +19,5 @@ const headers = { Authorization: `Bearer ${token}` };
 
 // TODO write the tests here
 test("TODO checkpoint", async () => {
-  
+  throw new Error("TODO: write the checkpoint tests");
 });
