@@ -47,7 +47,7 @@ test("z.infer gives a type for free", { tag: "@public" }, async ({ request }) =>
 expect(user.status).toMatch(/active|inactive/)
 });
 
-test.only("A changed API is caught", { tag: "@public" }, async ({ request }) => {
+test("A changed API is caught", { tag: "@public" }, async ({ request }) => {
   // Real world: the backend renames "email" to "mail" and nobody tells the testers.
   // 1) GET "users?page[size]=1", take body.data[0]
     const response = await request.get("users?page[size]=1");

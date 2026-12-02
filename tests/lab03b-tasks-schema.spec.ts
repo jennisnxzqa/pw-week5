@@ -93,7 +93,7 @@ test("Not found matches ErrorSchema", { tag: "@public" }, async ({ request }) =>
   expect(error.detail).toStrictEqual("No such item.")
 });
 
-test.only("The schema rejects a wrong value", async ({request}) => {
+test("The schema rejects a wrong value", async ({request}) => {
   // A valid task object passes: TaskSchema.safeParse(valid).success is true.
   const createResp = await request.post("tasks",{
   headers,  
