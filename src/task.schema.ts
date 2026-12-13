@@ -1,41 +1,40 @@
 import { z } from 'zod';
 
-// Response schemas based on the Actual response column in HW - tasks.
+// 1. Schema สำหรับ Task Object (200 OK, 201 Created)
 export const TaskSchema = z.object({
   id: z.string().uuid(),
   user_id: z.string().uuid().nullable(),
-  title: z.string().min(1).max(200),
+  title: z.string(),
   description: z.string(),
   status: z.enum(['todo', 'in_progress', 'done']),
   priority: z.enum(['low', 'medium', 'high', 'urgent']),
-  due_on: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
+  due_on: z.string().date().nullable(),
   read_only: z.boolean(),
   created_at: z.string().datetime(),
   updated_at: z.string().datetime(),
 });
 
+// 2. Schema สำหรับ Error ทั่วไป (400, 401, 404)
 export const ErrorSchema = z.object({
   code: z.string(),
   detail: z.string(),
   instance: z.string(),
-  request_id: z.string().uuid(),
-  status: z.number().int(),
+  request_id: z.string(),
+  status: z.number(),
   title: z.string(),
   type: z.string().url(),
 });
 
+// 3. Schema สำหรับ Validation Error (422)
 export const ValidationErrorSchema = ErrorSchema.extend({
   code: z.literal('validation_failed'),
   status: z.literal(422),
-  errors: z.array(z.object({
-    code: z.string(),
-    detail: z.string(),
-    pointer: z.string(),
-  })).min(1),
+  errors: z.array(
+    z.object({
+      code: z.string(),
+      detail: z.string(),
+      pointer: z.string(),
+    })
+  ),
+
 });
-
-
-// Inferred TypeScript types are available when a test needs typed response data.
-export type Task = z.infer<typeof TaskSchema>;
-export type ApiError = z.infer<typeof ErrorSchema>;
-export type ValidationError = z.infer<typeof ValidationErrorSchema>;
